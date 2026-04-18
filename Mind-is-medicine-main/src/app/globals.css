@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+    
+    /* Custom theme colors */
+    --theme-primary: #4F46E5;
+    --theme-secondary: #2CB1A1;
+    --theme-accent: #4A90E2;
+    --theme-gradient-primary: linear-gradient(135deg, #4F46E5 0%, #2CB1A1 100%);
+    --theme-gradient-secondary: linear-gradient(135deg, #4A90E2 0%, #90EE90 100%);
+    --theme-gradient-hover: linear-gradient(135deg, #4338CA 0%, #059669 100%);
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+    
+    /* Dark theme custom colors */
+    --theme-primary: #6366F1;
+    --theme-secondary: #10B981;
+    --theme-accent: #3B82F6;
+    --theme-gradient-primary: linear-gradient(135deg, #6366F1 0%, #10B981 100%);
+    --theme-gradient-secondary: linear-gradient(135deg, #3B82F6 0%, #34D399 100%);
+    --theme-gradient-hover: linear-gradient(135deg, #4F46E5 0%, #059669 100%);
+  }
+}
+
+
+.auth_input {
+  @apply rounded-[5px] !text-sm py-6 px-4 text-darkGray placeholder-gray-700 leading-relaxed tracking-widest font-light focus:outline-none focus:ring-0 focus:shadow-none bg-inherit border-[#DBDBDB];
+}
+
+/* Consistent button theme classes */
+.btn-theme-primary {
+  @apply text-white bg-gradient-to-r from-theme-primary to-theme-secondary shadow-md hover:shadow-lg transition-all duration-300;
+}
+
+.btn-theme-primary:hover {
+  background: linear-gradient(to right, rgba(79, 70, 229, 0.9), rgba(44, 177, 161, 0.9));
+}
+
+.btn-theme-outline {
+  @apply border border-theme-primary text-theme-primary bg-transparent hover:text-white hover:border-transparent transition-all duration-300;
+}
+
+.btn-theme-outline:hover {
+  background: linear-gradient(to right, var(--theme-primary), var(--theme-secondary));
+}
+
+.btn-theme-secondary {
+  @apply text-white bg-gradient-to-r from-theme-accent to-theme-secondary shadow-md hover:shadow-lg transition-all duration-300;
+}
+
+.btn-theme-secondary:hover {
+  background: linear-gradient(to right, rgba(74, 144, 226, 0.9), rgba(44, 177, 161, 0.9));
+}
+
+/* Button component hover effects */
+button[class*="bg-gradient-to-r from-theme-primary to-theme-secondary"]:hover {
+  background: linear-gradient(to right, rgba(79, 70, 229, 0.9), rgba(44, 177, 161, 0.9));
+}
+
+button[class*="bg-gradient-to-r from-theme-accent to-theme-secondary"]:hover {
+  background: linear-gradient(to right, rgba(74, 144, 226, 0.9), rgba(44, 177, 161, 0.9));
+}
+
+button[class*="border-theme-primary"]:hover {
+  background: linear-gradient(to right, var(--theme-primary), var(--theme-secondary));
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;  
+  scrollbar-width: none; 
+}
+/* Hide scrollbar for the entire page */
+html, body {
+  overflow: hidden;
+}
+
+/* Custom scrollbar styles for specific containers */
+.scrollbar-hide {
+  -ms-overflow-style: none;  
+  scrollbar-width: none; 
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Enable scrolling only for specific containers */
+.scrollable-container {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* TipTap Editor Base Styles */
+.ProseMirror {
+  outline: none;
+  position: relative;
+}
+
+/* Hide the CSS-based placeholder since we're using manual one */
+.ProseMirror p.is-editor-empty:first-child::before {
+  display: none;
+}
+
+/* TipTap Editor Content Styles using Tailwind */
+.tiptap-editor .ProseMirror p {
+  @apply my-2;
+}
+
+.tiptap-editor .ProseMirror h1,
+.tiptap-editor .ProseMirror h2,
+.tiptap-editor .ProseMirror h3,
+.tiptap-editor .ProseMirror h4,
+.tiptap-editor .ProseMirror h5,
+.tiptap-editor .ProseMirror h6 {
+  @apply my-4 mb-2 font-semibold;
+}
+
+.tiptap-editor .ProseMirror ul {
+  @apply pl-6 my-1;
+  list-style-type: disc;
+}
+
+.tiptap-editor .ProseMirror ol {
+  @apply pl-6 my-1;
+  list-style-type: decimal;
+}
+
+.tiptap-editor .ProseMirror li {
+  @apply my-1;
+  display: list-item;
+}
+
+.tiptap-editor .ProseMirror ul li::marker {
+  color: #333333;
+}
+
+.tiptap-editor .ProseMirror ol li::marker {
+  color: #333333;
+}
+
+.tiptap-editor .ProseMirror strong {
+  @apply font-semibold;
+}
+
+.tiptap-editor .ProseMirror em {
+  @apply italic;
+}
+
+.tiptap-editor .ProseMirror u {
+  @apply underline;
+}
+
+/* Hide the default calendar icon in Chrome, Safari, Edge */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  display: none;
+}
+
+/* Hide the calendar icon in Firefox */
+input[type="date"]::-moz-calendar-picker-indicator {
+  opacity: 0;
+  display: none;
+}
+
+/* Hide the calendar icon in old Edge */
+input[type="date"]::-ms-clear {
+  display: none;
+}
+input[type="date"]::-ms-expand {
+  display: none;
+}
